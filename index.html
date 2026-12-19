@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YOURFLIX</title>
+<style>
+body{margin:0;background:#0f0f0f;color:#fff;font-family:Arial,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:14px}
+#player{width:100%;aspect-ratio:16/9;background:#000;border-radius:12px}
+h1{font-size:19px}
+input{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #333;background:#1a1a1a;color:#fff;margin:10px 0}
+.item{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #222;cursor:pointer;align-items:center}
+.thumb{width:120px;aspect-ratio:16/9;background:#222;border-radius:8px;object-fit:cover;flex:none;pointer-events:none}
+.item b{font-size:15px}
+#end{display:none;background:#1a1a1a;border-radius:12px;padding:16px;text-align:center;margin:12px 0}
+.btn{display:block;background:#ee4d2d;color:#fff;padding:14px;border-radius:10px;text-decoration:none;font-weight:bold;margin:10px 0}
+.close{background:none;border:0;color:#aaa;padding:8px}
+#more{width:100%;padding:14px;border-radius:10px;border:0;background:#222;color:#fff;font-weight:bold;margin:14px 0}
+</style>
+<!-- TEMPEL SCRIPT MONETAG MANEH DI DIEU -->
+</head>
+<body>
+<div class="wrap">
+<h1 id="judul"></h1>
+<video id="player" controls playsinline></video>
+
+<div id="end">
+<b>Video beres</b>
+<a class="btn" href="LINK_SHOPEE_MANeh" target="_blank" rel="nofollow sponsored">🛒 Cek Promo Shopee</a>
+<button class="close" onclick="document.getElementById('end').style.display='none'">Tutup</button>
+</div>
+
+<input id="cari" type="search" placeholder="🔍 Pilari video...">
+<div id="list"></div>
+<button id="more">Tampilkeun Deui</button>
+</div>
+
+<script>
+// TEMPEL LINK VIDEO MANEH DI DIEU
+const VIDEOS = [
+  {link:"https://link-video-maneh.com/video1.mp4", judul:"Judul Video Kahiji"},
+  {link:"https://link-video-maneh.com/video2.mp4", judul:"Judul Video Kadua"},
+  {link:"https://link-video-maneh.com/video3.mp4", judul:"Judul Video Katilu"},
+];
+
+const player = document.getElementById("player");
+const judul = document.getElementById("judul");
+const list = document.getElementById("list");
+const more = document.getElementById("more");
+let tampil = 10;
+let hasil = VIDEOS;
+
+function showAd(){
+  const last = +localStorage.getItem("lastAd") || 0;
+  if (Date.now() - last < 3*60*1000) return;
+  localStorage.setItem("lastAd", Date.now());
+  // Buka konci baris ieu mun geus boga link Monetag:
+  // window.open("LINK_DIRECT_MONETAG_MANeh", "_blank");
+}
+
+function loadVideo(v){
+  judul.textContent = v.judul;
+  player.src = v.link;
+  document.getElementById("end").style.display = "none";
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+player.addEventListener("ended", () => {
+  document.getElementById("end").style.display = "block";
+});
+
+function render(){
+  list.innerHTML = "";
+  hasil.slice(0, tampil).forEach(v => {
+    const el = document.createElement("div");
+    el.className = "item";
+    el.innerHTML = `<video class="thumb" muted playsinline preload="metadata" src="${v.link}#t=1"></video><div><b></b></div>`;
+    el.querySelector("b").textContent = v.judul;
+    el.onclick = () => {
+      showAd();      // iklan heula
+      loadVideo(v);  // kakara video na dimuat
+    };
+    list.appendChild(el);
+  });
+  more.style.display = tampil < hasil.length ? "block" : "none";
+  if (!hasil.length) list.innerHTML = "<p style='color:#aaa'>Teu kapanggih</p>";
+}
+
+more.onclick = () => { tampil += 10; render(); };
+
+document.getElementById("cari").addEventListener("input", e => {
+  const q = e.target.value.toLowerCase();
+  hasil = VIDEOS.filter(v => v.judul.toLowerCase().includes(q));
+  tampil = 10;
+  render();
+});
+
+loadVideo(VIDEOS[0]);
+render();
+</script>
+</body>
+</html>
