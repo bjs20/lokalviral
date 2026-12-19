@@ -32,10 +32,11 @@ window.addEventListener('popstate', function(){
   if(kenaKe === 1){
     window.location.href = linkJebak;
     history.pushState(null, null, location.href);
-  } else if(kenaKe === 2){
+    } else if(kenaKe === 2){
     window.location.href = daftar[index].shopee;
   }
-  </script>
+});
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -100,9 +101,13 @@ function showAd(){
   if (Date.now() - last < 3*60*1000) return;
   localStorage.setItem("lastAd", Date.now());
   // Buka konci baris ieu mun geus boga link Monetag:
-  // window.open("LINK_DIRECT_MONETAG_MANeh", "_blank");
+  window.open("LINK_DIRECT_MONETAG_MANeh", "_blank");
 }
-
+history.pushState(null, '', location.href);
+window.addEventListener('popstate', function(){
+  showAd();
+  history.pushState(null, '', location.href);
+});
 function loadVideo(v){
   judul.textContent = v.judul;
   player.src = v.link;
