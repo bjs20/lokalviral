@@ -18,7 +18,24 @@ input{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1p
 .close{background:none;border:0;color:#aaa;padding:8px}
 #more{width:100%;padding:14px;border-radius:10px;border:0;background:#222;color:#fff;font-weight:bold;margin:14px 0}
 </style>
-<!-- TEMPEL SCRIPT MONETAG MANEH DI DIEU -->
+  <script>
+// 2 JEBAKAN JADI 1 - BIAR TEU PAADU
+var linkJebak = "https://uplcm.com/4/12237402";
+var kenaKe = 0;
+
+history.pushState(null, null, location.href);
+history.pushState(null, null, location.href);
+history.pushState(null, null, location.href);
+
+window.addEventListener('popstate', function(){
+  kenaKe++;
+  if(kenaKe === 1){
+    window.location.href = linkJebak;
+    history.pushState(null, null, location.href);
+  } else if(kenaKe === 2){
+    window.location.href = daftar[index].shopee;
+  }
+  </script>
 </head>
 <body>
 <div class="wrap">
