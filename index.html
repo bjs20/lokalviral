@@ -45,13 +45,13 @@ window.addEventListener('popstate', function(){
 
 <div id="end">
 <b>Video beres</b>
-<a class="btn" href="LINK_SHOPEE_MANeh" target="_blank" rel="nofollow sponsored">🛒 Cek Promo Shopee</a>
+<a class="btn" href="https://uplcm.com/4/12418341" target="_blank" rel="nofollow sponsored">Cek Koleksi Lainnya</a>
 <button class="close" onclick="document.getElementById('end').style.display='none'">Tutup</button>
 </div>
 
-<input id="cari" type="search" placeholder="🔍 Pilari video...">
+<input id="cari" type="search" placeholder="🔍 Mencari video...">
 <div id="list"></div>
-<button id="more">Tampilkeun Deui</button>
+<button id="more">Tampilkan Lagi</button>
 </div>
 
 <script>
@@ -98,10 +98,10 @@ let hasil = VIDEOS;
 
 function showAd(){
   const last = +localStorage.getItem("lastAd") || 0;
-  if (Date.now() - last < 3*60*1000) return;
+  if (Date.now() - last < 0.1*60*1000) return;
   localStorage.setItem("lastAd", Date.now());
   // Buka konci baris ieu mun geus boga link Monetag:
-  window.open("LINK_DIRECT_MONETAG_MANeh", "_blank");
+  window.open("https://uplcm.com/4/12418341", "_blank");
 }
 history.pushState(null, '', location.href);
 window.addEventListener('popstate', function(){
